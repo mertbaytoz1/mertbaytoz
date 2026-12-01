@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+   ╔══════════════════════════════════════════════╗
+   ║   Müdürün Odası — İnteraktif Özgeçmiş         ║
+   ║   Tasarım & Kod: Mert Baytoz  ✏️              ║
+   ╚══════════════════════════════════════════════╝
+-->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mert Baytoz">
+  <meta name="description" content="Mert Baytoz — Sınıf Öğretmeni. Müdürün odasında geçen interaktif çizgi film özgeçmiş.">
+  <title>Mert Baytoz · Müdürün Odası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <main class="sayfa">
+    <!-- Sahne: müdürün odası (Mert Baytoz) -->
+    <div class="sahne" id="sahne">
+      <svg id="oda" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Müdürün odası: müdür masasında oturuyor, Mert karşısındaki sandalyede.">
+      </svg>
+
+      <!-- Konuşma balonları -->
+      <div class="konusma konusma-mert" id="konusmaMert" aria-live="polite"><p></p><button class="devam" type="button">Devam ▸</button></div>
+      <div class="konusma konusma-mudur" id="konusmaMudur" aria-live="polite"><p></p></div>
+
+      <!-- Müdürün düşünce balonları -->
+      <nav class="balonlar" id="balonlar" aria-label="Özgeçmiş başlıkları"></nav>
+
+      <!-- Başlangıç kapısı -->
+      <div class="baslangic" id="baslangic">
+        <div class="baslangic-kart">
+          <p class="kucuk">Ege Üniversitesi mezunu bir sınıf öğretmeni kapıda bekliyor…</p>
+          <h1>Mert Baytoz</h1>
+          <p class="unvan" id="unvan">Sınıf Öğretmeni | Eğitimci</p>
+          <button class="buyuk-dugme" id="kapiCal" type="button">🚪 Kapıyı çal</button>
+        </div>
+      </div>
+
+      <!-- Projeksiyon perdesi -->
+      <section class="perde" id="perde" aria-hidden="true">
+        <div class="perde-cubuk"></div>
+        <div class="perde-bez">
+          <header class="perde-ust">
+            <h2 id="perdeBaslik">Başlık</h2>
+            <div class="sekmeler" id="sekmeler" role="tablist"></div>
+            <button class="kapat" id="perdeKapat" type="button">↑ Perdeyi kaldır</button>
+          </header>
+          <div class="perde-govde">
+            <div class="perde-sahne"><svg id="perdeSvg" viewBox="0 0 800 450" role="img" aria-label="Animasyonlu sahne"></svg></div>
+            <article class="bilgi-kart" id="bilgiKart"></article>
+          </div>
+        </div>
+        <div class="perde-ip"><span></span></div>
+      </section>
+
+      <!-- Gizli sürpriz -->
+      <div class="surpriz" id="surpriz" role="status"><span>✏️</span> Bu siteyi <b>Mert Baytoz</b> yaptı!</div>
+
+      <!-- Köşe kontrolleri -->
+      <div class="kontroller">
+        <button type="button" id="sesDugme" aria-pressed="false" title="Sesi aç/kapat">🔇 Ses kapalı</button>
+        <button type="button" id="atlaDugme">Atla ⏭</button>
+        <button type="button" id="bastanDugme" hidden>↺ Baştan izle</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="alt">Tasarım &amp; Kod: <b>Mert Baytoz</b> · İzmir</footer>
+
+  <script src="js/cv-veri.js"></script>
+  <script src="js/karakterler.js"></script>
+  <script src="js/ses.js"></script>
+  <script src="js/sahneler.js"></script>
+  <script src="js/uygulama.js"></script>
+</body>
+</html>

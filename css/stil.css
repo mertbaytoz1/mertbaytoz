@@ -1,0 +1,304 @@
+/* ==========================================================================
+   STİLLER — Müdürün Odası
+   Tasarım & Kod: Mert Baytoz ✏️
+   VOICE   : sıcak, esprili, okul anısı gibi
+   IDEA    : müdür odasında bir "veli görüşmesi" — çizgi film sahnesi
+   PICTURE : kalın konturlu oda; tavandan inen projeksiyon perdesi
+   COLOUR  : karatahta yeşili sayfa, sıcak duvar, kırmızı hırka & bayrak vurgusu
+   TYPE    : Baloo 2 (başlık) + Nunito (metin)
+   ========================================================================== */
+
+:root {
+  --tahta: #2D4739;
+  --tebesir: #F4F1E8;
+  --kontur: #1A1A1A;
+  --kagit: #FFFBF1;
+  --vurgu: #E63946;
+  --sari: #FFD34D;
+  --golge: 0 6px 0 var(--kontur);
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  background: var(--tahta);
+  background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: var(--kontur);
+  font: 500 16px/1.55 "Nunito", system-ui, sans-serif;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 4px solid var(--sari); outline-offset: 3px; }
+
+.sayfa { padding: clamp(10px, 2vw, 28px) clamp(8px, 2vw, 28px) 0; }
+
+/* ---------------- SAHNE ---------------- */
+.sahne {
+  position: relative;
+  max-width: 1480px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 80px);
+  border: 5px solid var(--kontur);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #F6E7C8;
+  box-shadow: 0 10px 0 rgba(0,0,0,.35);
+}
+@supports (aspect-ratio: 1) {
+  .sahne { width: min(100%, calc((100vh - 80px) * 16 / 9)); }
+}
+#oda { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Konuşma balonları */
+.konusma {
+  position: absolute;
+  background: #fff;
+  border: 4px solid var(--kontur);
+  border-radius: 26px;
+  padding: .7em 1em;
+  font-size: clamp(13px, 1.25vw, 19px);
+  line-height: 1.45;
+  font-weight: 700;
+  box-shadow: var(--golge);
+  opacity: 0;
+  transform: scale(.6);
+  transform-origin: bottom right;
+  transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1);
+  pointer-events: none;
+  z-index: 5;
+}
+.konusma.acik { opacity: 1; transform: scale(1); pointer-events: auto; }
+.konusma p { margin: 0; }
+.konusma::after {
+  content: ""; position: absolute; width: 26px; height: 26px; background: #fff;
+  border-right: 4px solid var(--kontur); border-bottom: 4px solid var(--kontur);
+}
+.konusma-mert { left: 17%; top: 5%; width: 33%; }
+.konusma-mert::after { right: 14%; bottom: -15px; transform: rotate(45deg); }
+.konusma-mudur { left: 50.5%; top: 47%; width: 19.5%; transform-origin: center right; }
+.konusma-mudur::after { right: -15px; top: 40%; transform: rotate(-45deg); }
+.devam {
+  display: none; margin-top: .5em; float: right;
+  background: var(--sari); border: 3px solid var(--kontur); border-radius: 999px;
+  padding: .15em .9em; font-weight: 800; font-size: .9em;
+}
+.konusma.bitti .devam { display: inline-block; }
+
+/* Düşünce balonları */
+.balonlar { position: absolute; inset: 0; pointer-events: none; z-index: 4; transition: opacity .3s; }
+.sahne.perde-acik .balonlar { opacity: 0; visibility: hidden; }
+.balon {
+  position: absolute;
+  width: 12.5%;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: auto;
+  background: #fff;
+  border: 4px solid var(--kontur);
+  border-radius: 50% / 46%;
+  padding: .55em .4em;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: clamp(12px, 1.35vw, 21px);
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: 0 5px 0 var(--kontur);
+  transition: transform .45s cubic-bezier(.3,1.7,.5,1), background .2s;
+}
+.balon .ikon { display: block; font-size: 1.45em; line-height: 1.2; }
+.balon.cikti { transform: translate(-50%, -50%) scale(1); animation: suzul 3.2s ease-in-out infinite; animation-delay: var(--gecikme, 0s); }
+.balon:hover, .balon:focus-visible { background: var(--sari); }
+.balon::before, .balon::after {
+  content: ""; position: absolute; background: #fff; border: 3px solid var(--kontur); border-radius: 50%;
+}
+.balon::before { width: 18%; aspect-ratio: 1; }
+.balon::after { width: 10%; aspect-ratio: 1; }
+.balon.k-sag::before { right: -6%; bottom: -16%; } .balon.k-sag::after { right: -16%; bottom: -34%; }
+.balon.k-sol::before { left: -6%; bottom: -16%; }  .balon.k-sol::after { left: -16%; bottom: -34%; }
+.balon.k-alt::before { left: 46%; bottom: -26%; }   .balon.k-alt::after { left: 52%; bottom: -46%; }
+@keyframes suzul {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -58%) scale(1.03); }
+}
+
+/* Başlangıç ekranı */
+.baslangic {
+  position: absolute; inset: 0; z-index: 20;
+  display: grid; place-items: center;
+  background: rgba(26, 26, 26, .45);
+  transition: opacity .5s;
+}
+.baslangic.gizli { opacity: 0; pointer-events: none; }
+.baslangic-kart {
+  background: var(--kagit); border: 5px solid var(--kontur); border-radius: 24px;
+  padding: clamp(16px, 3vw, 36px) clamp(18px, 4vw, 52px);
+  text-align: center; box-shadow: 0 8px 0 var(--kontur);
+  max-width: 92%;
+}
+.baslangic-kart h1 {
+  font-family: "Baloo 2", sans-serif; font-weight: 800;
+  font-size: clamp(32px, 5vw, 60px); line-height: 1.05; margin: .1em 0 0;
+}
+.baslangic-kart .kucuk { margin: 0; font-size: clamp(13px, 1.2vw, 16px); color: #5B4A3A; }
+.baslangic-kart .unvan { margin: .2em 0 1em; font-weight: 800; color: #B5485B; font-size: clamp(15px, 1.6vw, 22px); }
+.buyuk-dugme {
+  background: var(--vurgu); color: #fff; border: 4px solid var(--kontur); border-radius: 999px;
+  font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(18px, 2vw, 26px);
+  padding: .3em 1.4em; box-shadow: 0 5px 0 var(--kontur);
+  transition: transform .15s;
+}
+.buyuk-dugme:hover { transform: translateY(-3px) rotate(-2deg); }
+.buyuk-dugme:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--kontur); }
+
+/* Köşe kontrolleri */
+.kontroller { position: absolute; bottom: 12px; left: 12px; z-index: 30; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-start; }
+.kontroller button {
+  background: var(--kagit); border: 3px solid var(--kontur); border-radius: 999px;
+  padding: .25em .9em; font-weight: 800; font-size: clamp(12px, 1vw, 15px);
+  box-shadow: 0 3px 0 var(--kontur); min-height: 36px;
+}
+.kontroller button[aria-pressed="true"] { background: var(--sari); }
+
+/* Gizli sürpriz */
+.surpriz {
+  position: absolute; left: 50%; bottom: 6%; z-index: 40;
+  transform: translate(-50%, 140%);
+  background: var(--sari); border: 4px solid var(--kontur); border-radius: 16px;
+  padding: .5em 1.2em; font-weight: 800; font-size: clamp(14px, 1.5vw, 22px);
+  box-shadow: var(--golge); opacity: 0;
+  transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .3s;
+  pointer-events: none;
+}
+.surpriz.goster { transform: translate(-50%, 0); opacity: 1; }
+.surpriz span { display: inline-block; animation: yaz 0.5s ease-in-out infinite alternate; }
+@keyframes yaz { to { transform: rotate(-25deg) translateX(-4px); } }
+
+/* ---------------- PROJEKSİYON PERDESİ ---------------- */
+.perde {
+  position: absolute; left: 4%; right: 4%; top: 0; height: 96%;
+  z-index: 25; display: flex; flex-direction: column;
+  transform: scaleY(0); transform-origin: top center;
+  transition: transform .9s cubic-bezier(.25,1.25,.45,1);
+  pointer-events: none;
+}
+.perde.acik { transform: scaleY(1); pointer-events: auto; }
+.perde-cubuk {
+  height: 22px; flex: none; margin: 0 -1.5%;
+  background: #3A3A3A; border: 4px solid var(--kontur); border-radius: 0 0 12px 12px;
+}
+.perde-bez {
+  flex: 1; display: flex; flex-direction: column;
+  background: var(--kagit);
+  border: 4px solid var(--kontur); border-top: 0;
+  padding: clamp(8px, 1.4vw, 20px);
+  overflow: hidden;
+  opacity: 0; transition: opacity .3s .5s;
+}
+.perde.acik .perde-bez { opacity: 1; }
+.perde-ip { height: 40px; flex: none; display: grid; justify-items: center; }
+.perde-ip span { width: 4px; height: 26px; background: var(--kontur); position: relative; }
+.perde-ip span::after { content: ""; position: absolute; left: -7px; bottom: -14px; width: 18px; height: 18px; border-radius: 50%; background: var(--vurgu); border: 3px solid var(--kontur); }
+
+.perde-ust { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: clamp(6px, 1vw, 14px); }
+.perde-ust h2 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(20px, 2.4vw, 36px); line-height: 1; margin: 0; }
+.sekmeler { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.sekme {
+  border: 3px solid var(--kontur); border-radius: 999px; background: #fff;
+  padding: .15em .9em; font-weight: 800; font-size: clamp(13px, 1.1vw, 16px); min-height: 34px;
+}
+.sekme[aria-selected="true"] { background: var(--sari); box-shadow: 0 3px 0 var(--kontur); }
+.sekme.vurgulu { background: #FFE0E3; }
+.sekme.vurgulu[aria-selected="true"] { background: #FF8FA0; }
+.kapat {
+  margin-left: auto; border: 3px solid var(--kontur); border-radius: 999px; background: var(--vurgu); color: #fff;
+  padding: .15em 1em; font-weight: 800; font-size: clamp(13px, 1.1vw, 16px); min-height: 34px;
+}
+
+.perde-govde { flex: 1; display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: clamp(8px, 1.4vw, 20px); min-height: 0; }
+.perde-sahne { position: relative; border: 4px solid var(--kontur); border-radius: 14px; overflow: hidden; background: #DDEFF5; align-self: start; aspect-ratio: 16/9; }
+.perde-sahne svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bilgi-kart {
+  overflow: auto; background: #fff; border: 4px solid var(--kontur); border-radius: 14px;
+  padding: clamp(10px, 1.3vw, 20px); font-size: clamp(13px, 1.1vw, 16px);
+  max-height: 100%;
+}
+.bilgi-kart .soru {
+  background: #FDE8EC; border: 3px solid var(--kontur); border-radius: 14px 14px 14px 2px;
+  padding: .4em .8em; margin: 0 0 .8em; font-weight: 700;
+}
+.bilgi-kart .soru b { color: #B5485B; }
+.bilgi-kart h3 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.35em; line-height: 1.1; margin: 0 0 .2em; }
+.bilgi-kart .kurum { font-weight: 800; color: #3D5A80; margin: 0; }
+.bilgi-kart .tarih { display: inline-block; margin: .4em 0 .6em; background: var(--sari); border: 2px solid var(--kontur); border-radius: 8px; padding: 0 .5em; font-weight: 800; font-size: .9em; white-space: nowrap; }
+.bilgi-kart p { margin: .3em 0 .6em; }
+.bilgi-kart .ek { border-left: 5px solid var(--vurgu); padding-left: .7em; }
+.bilgi-kart .ek b { display: block; font-size: .85em; color: #B5485B; }
+.bilgi-kart .alt-liste { display: grid; gap: 8px; margin-top: .6em; }
+.bilgi-kart .alt-liste button {
+  text-align: left; border: 3px solid var(--kontur); border-radius: 12px; background: #F7F3E8;
+  padding: .45em .8em; font-weight: 800; box-shadow: 0 3px 0 var(--kontur);
+}
+.bilgi-kart .alt-liste button:hover { background: var(--sari); }
+.bilgi-kart .iletisim-link {
+  display: flex; align-items: center; gap: .6em; padding: .5em .8em; margin: .4em 0;
+  border: 3px solid var(--kontur); border-radius: 12px; background: #F7F3E8;
+  color: inherit; text-decoration: none; font-weight: 800; overflow-wrap: anywhere;
+}
+.bilgi-kart .iletisim-link:hover { background: var(--sari); }
+
+/* ---------------- ALT BİLGİ ---------------- */
+.alt { text-align: center; color: var(--tebesir); padding: 14px 12px 22px; font-size: 14px; letter-spacing: .02em; }
+.alt b { font-family: "Baloo 2", sans-serif; font-size: 1.1em; }
+
+/* SVG içi yardımcılar */
+.tiklanir { cursor: pointer; }
+.mb-izi:hover .mb-yazi { fill: #F2C230; }
+.salla { animation: elSalla .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 20% 5%; }
+@keyframes elSalla { from { transform: rotate(-150deg); } to { transform: rotate(-120deg); } }
+.kar { animation: karYag linear infinite; }
+@keyframes karYag { from { transform: translateY(-40px); } to { transform: translateY(480px); } }
+.don { animation: don 8s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes don { to { transform: rotate(360deg); } }
+.zipla { animation: zipla .6s ease-in-out infinite alternate; }
+@keyframes zipla { to { transform: translateY(-10px); } }
+
+/* ---------------- MOBİL ---------------- */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .sahne {
+    aspect-ratio: auto; width: 100%; max-height: none;
+    display: flex; flex-direction: column; overflow: visible;
+    background: var(--kagit);
+  }
+  .kontroller { position: static; order: -1; justify-content: center; padding: 8px; background: var(--kagit); border-radius: 18px 18px 0 0; }
+  #oda { position: relative; inset: auto; height: auto; aspect-ratio: 1060 / 820; border-block: 4px solid var(--kontur); }
+  .konusma, .konusma.acik {
+    position: relative; left: auto; top: auto; width: auto; margin: 12px 12px 4px;
+    font-size: 15px; transform: none; display: none;
+  }
+  .konusma.acik { display: block; }
+  .konusma-mert::after { right: auto; left: 30%; top: -15px; bottom: auto; transform: rotate(-135deg); }
+  .konusma-mudur::after { right: 20%; top: -15px; transform: rotate(-135deg); }
+  .balonlar { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; padding: 12px 14px 18px; }
+  .balon { position: relative; left: auto !important; top: auto !important; width: auto; transform: scale(0); font-size: 17px; border-radius: 26px; }
+  .balon.cikti { transform: scale(1); animation: none; }
+  .balon:not(.cikti) { display: none; }
+  .perde-ust { flex-wrap: wrap; }
+  .perde-ust h2 { order: 1; }
+  .kapat { order: 2; }
+  .sekmeler { order: 3; flex: 1 1 100%; }
+  .perde-govde { flex: none; align-content: start; }
+  .balon::before, .balon::after { display: none; }
+  .baslangic { position: absolute; }
+  .perde { position: fixed; left: 0; right: 0; top: 0; height: 100%; z-index: 100; }
+  .perde-bez { overflow: auto; }
+  .perde-govde { grid-template-columns: 1fr; }
+  .perde-ip { display: none; }
+  .bilgi-kart { max-height: none; overflow: visible; font-size: 15px; }
+  .surpriz { position: fixed; bottom: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
+}
