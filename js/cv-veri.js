@@ -27,7 +27,7 @@ window.CV = {
   /* Giriş sahnesindeki konuşmalar */
   tanitim: {
     mudurKapi: "Girin!",
-    mert: "Merhaba hocam! Ben Mert Baytoz, sınıf öğretmeniyim. Ege Üniversitesi'nde lisansımı ve akran zorbalığı üzerine tezli yüksek lisansımı tamamladım. Polonya'da Erasmus+, ABD'de Work and Travel yaptım; Koruncukköy ve TEGV'de çocuklarla gönüllü çalıştım. Size kendimi anlatmaya geldim!",
+    mert: "Merhaba hocam! Ben Mert Baytoz, 26 yaşındayım sınıf öğretmeniyim. Ege Üniversitesi'nde lisansımı ve  tezli yüksek lisansımı tamamladım.",
     mudur: "Hoş geldin Mert! Otur bakalım, merak ettiklerimi soracağım…",
     ipucu: "Başımın üstündeki balonlardan birine tıkla, konuşalım!"
   },
